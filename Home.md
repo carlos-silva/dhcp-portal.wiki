@@ -1,4 +1,4 @@
-# General Labs DHCP Portal - Website v0.01
+### General Labs DHCP Portal - Website v0.02
 
 
 
@@ -6,12 +6,12 @@ These instructions were tested in but not limited to OpenSUSE 3.1 32bit.
 
 ## Introduction:
    
-DHCP website portal includes the Add computer, Remove Computer, Replace Computer, Vlan Information pages, it integrates with the Diskless Stations Monitoring Webpage and the DHCP Server Side Script.
+DHCP website portal includes the Add computer, Remove Computer, Replace Computer and view Vlan Information commands. It integrates with the Diskless Stations Monitoring Webpage and the DHCP Server Side Script.
 All changes made through this web page will be sent and retrieved from the labs database.
 
 ## Project Purpose
 
-This guides serves to correctly setup the DHCP portal website under linux architecture.
+This guide serves to correctly setup the DHCP portal website under linux architecture.
 
 ### Installation:
 
@@ -45,17 +45,18 @@ We can find detailed guides on each specific dependency in the Common wiki of Re
 
 * [[Common:PHP5 OpenSUSE Installation]]
 
-Once we have installed everything, is only a matter of placing the webpage "files":https://172.24.99.212/redmine/attachments/download/727/glabs_dhcp_portal_v02.zip into the apache2 root folder located at:
+Once everything is installed, you can procced to the website installation:
+
+"files":https://172.24.99.212/redmine/attachments/download/727/glabs_dhcp_portal_v02.zip into the apache2 root folder located at:
 <pre> /srv/www/htdocs/</pre>
 
-After we are done, we need to make sure that the labs.sql database is installed or migrated to MySQL, the following command is needed:
+be sure that the labs.sql database is installed or migrated to MySQL, the following command is needed:
 
 <pre> mysql -u root -p labs < <path/to>/labs.sql </pre>
 
-If the command does not work, first create the database called 'labs' and then retry the command.
+If the command does not work, you need to create a new MySQL database named 'labs' and then retry the command above.
 
-The webpage should now be functional, we can verify this simply by accessing it. 
-First open your preferred browser and go to the following url:
+The webpage should now be functional. Open your preferred browser and go to the following url:
 <pre> localhost/main.php</pre>
 
 The browser should load the log in page.
@@ -89,9 +90,8 @@ At the top of common.php (right after the php branch), add the following code:
 error_reporting(E_ALL)
 </pre>
 
-The 'labs' database must be loaded or created with the same tables in order for the page to work, if the database is not detected by the webpage, it will only load a white screen.
 
-We need to make sure that we can access the server root folder otherwise we can solve this by executing as root:
+Make sure that you can access the server root folder otherwise we can solve this by executing as root:
 <pre>
 find /srv/www/htdocs/ -type d | xargs chmod 755
 find /srv/www/htdocs/ -type f | xargs chmod 644
