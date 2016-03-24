@@ -48,8 +48,10 @@ We can find detailed guides on each specific dependency in the Common wiki of Re
 Once we have installed everything, is only a matter of placing the webpage "files":https://172.24.99.212/redmine/attachments/download/727/glabs_dhcp_portal_v02.zip into the apache2 root folder located at:
 <pre> /srv/www/htdocs/</pre>
 
-After we are done, we need to make sure that the 'labs.sql' database is installed or migrated to MySQL, the following command is needed:
-<pre> mysql -u root -p labs < "path"/labs.sql </pre>
+After we are done, we need to make sure that the labs.sql database is installed or migrated to MySQL, the following command is needed:
+
+<pre> mysql -u root -p labs < <path/to>/labs.sql </pre>
+
 If the command does not work, first create the database called 'labs' and then retry the command.
 
 The webpage should now be functional, we can verify this simply by accessing it. 
